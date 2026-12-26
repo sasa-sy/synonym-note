@@ -1,0 +1,49 @@
+/* ---------- 화면 위에 고정하는 부분 (Pin.tsx) ----------
+ * 바탕과 구분선은 붙어 있는 동안(data-stuck)에만 보인다. */
+.shell__main {
+  scroll-padding-top: calc(var(--pin-height, 0px) + var(--space-2));
+}
+.pin {
+  --pin-x: var(--space-5);
+  position: sticky;
+  top: 0;
+  z-index: 6;
+  display: flex;
+  flex-direction: column;
+  gap: var(--pin-gap, var(--space-3));
+  margin: calc(-1 * var(--space-3)) calc(-1 * var(--pin-x));
+  padding: var(--space-3) var(--pin-x);
+}
+/* 자식의 여백으로 간격을 두는 화면 */
+.pin--flow {
+  gap: 0;
+  margin-bottom: 0;
+  padding-bottom: 0;
+}
+/* 고정한 부분 바로 아래에 이어 붙는 줄. 다음 묶음의 줄이 오면 자리를 넘긴다. */
+.pin-sub {
+  position: sticky;
+  top: var(--pin-height, 0px);
+  z-index: 4;
+}
+.pin[data-stuck],
+.pin-sub[data-stuck] {
+  background: var(--pin-bg, var(--color-bg-primary));
+  box-shadow: 0 var(--border-width) 0 var(--color-border);
+}
+.side-panel .pin-sub,
+.drag-ghost .pin-sub,
+.ep-fly.pin-sub {
+  position: static;
+}
+@media (max-width: 767px) {
+  .pin {
+    --pin-x: var(--space-3);
+  }
+}
+@media print {
+  .pin,
+  .pin-sub {
+    position: static;
+  }
+}

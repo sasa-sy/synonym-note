@@ -1,0 +1,49 @@
+.update-toast {
+  position: fixed;
+  left: 50%;
+  bottom: calc(var(--space-4) + env(safe-area-inset-bottom, 0px));
+  transform: translateX(-50%);
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-2) var(--space-2) var(--space-3);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-l);
+  background: var(--color-bg-primary);
+  box-shadow: var(--shadow-popover);
+  font-size: var(--font-ui-medium);
+  white-space: nowrap;
+}
+@media (max-width: 767px) {
+  .update-toast {
+    bottom: calc(64px + env(safe-area-inset-bottom, 0px));
+  }
+}
+.update-toast__note {
+  padding-right: var(--space-1);
+  font-size: var(--font-ui-small);
+}
+
+/* 자동 백업 알림: 새 버전 알림과 겹치지 않게 그 위에 두고, 집중 모드에서는 숨긴다. */
+body:has(.update-toast:not(.backup-toast)) .backup-toast {
+  bottom: calc(var(--space-4) + 60px + env(safe-area-inset-bottom, 0px));
+}
+body:has(.write.is-focus) .backup-toast {
+  display: none;
+}
+@media (max-width: 767px) {
+  .backup-toast {
+    flex-wrap: wrap;
+    width: calc(100% - var(--space-5));
+    white-space: normal;
+  }
+  body:has(.update-toast:not(.backup-toast)) .backup-toast {
+    bottom: calc(124px + env(safe-area-inset-bottom, 0px));
+  }
+}
+/* 저장 용량 알림은 급하지 않으므로 다른 알림이 없을 때만 보인다. */
+body:has(.update-toast:not(.storage-toast)) .storage-toast,
+body:has(.storage-toast:not(.archive-toast)) .archive-toast {
+  display: none;
+}

@@ -1,0 +1,86 @@
+.login {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100%;
+  padding: var(--space-5);
+  background: var(--color-bg-secondary);
+}
+.login__card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  width: 100%;
+  max-width: 340px;
+  padding: var(--space-6) var(--space-5);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-l);
+  background: var(--color-bg-primary);
+}
+.login__title {
+  font-size: var(--font-title);
+}
+.login__desc {
+  margin-bottom: var(--space-2);
+  font-size: var(--font-ui-small);
+  color: var(--color-text-muted);
+}
+.login__field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  font-size: var(--font-ui-small);
+  color: var(--color-text-muted);
+}
+.login__error {
+  font-size: var(--font-ui-small);
+  color: var(--color-danger);
+}
+.login__submit {
+  margin-top: var(--space-2);
+}
+.login__divider {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  font-size: var(--font-ui-small);
+  color: var(--color-text-faint);
+}
+.login__divider::before,
+.login__divider::after {
+  content: '';
+  flex: 1;
+  border-top: var(--border-width) solid var(--color-border);
+}
+.login__hint {
+  font-size: var(--font-ui-small);
+  color: var(--color-text-faint);
+  text-align: center;
+}
+.login__card {
+  word-break: keep-all;
+}
+.login__who {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-m);
+  background: var(--color-bg-secondary);
+  font-size: var(--font-ui-medium);
+}
+.login__who span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.account-id {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+.account-id code {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  font-size: var(--font-ui-small);
+}

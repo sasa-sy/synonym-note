@@ -1,0 +1,69 @@
+/* 이 앱에만 있는 것. 나머지 모양은 플로터에서 베낀 파일을 쓴다. */
+[data-theme='default'] {
+  --font-interface: 'Noto Sans KR Variable', 'Noto Sans KR', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  /* 플로터의 위쪽 줄과 아래 탭이 없다. */
+  --topbar-height: 0px;
+  --tabbar-height: 0px;
+}
+.shell__main {
+  position: relative;
+  height: 100%;
+  overflow-y: auto;
+  padding-top: env(safe-area-inset-top, 0px);
+  background: var(--color-bg-primary);
+}
+.page {
+  margin: 0 auto;
+  padding: var(--space-6) var(--space-5) var(--space-7);
+}
+.page__header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+.page__header svg {
+  color: var(--color-text-muted);
+}
+.page__title {
+  font-size: var(--font-title);
+  font-weight: var(--font-weight-bold);
+  letter-spacing: -0.01em;
+}
+.synonyms .page__header .note-menu {
+  order: 1;
+  width: 36px;
+  padding: 0;
+}
+.page__header .note-menu.is-warn svg {
+  color: var(--color-danger);
+}
+.note-info {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: var(--space-3) var(--space-4);
+  margin-bottom: var(--space-4);
+  font-size: var(--font-ui-medium);
+}
+.note-info dt {
+  color: var(--color-text-muted);
+}
+.note-info dd {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.note-foot {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--space-2);
+  margin-top: var(--space-4);
+}
+@media (max-width: 767px) {
+  .page {
+    padding: var(--space-5) var(--space-4) var(--space-6);
+  }
+}
